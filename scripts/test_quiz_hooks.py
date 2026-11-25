@@ -84,7 +84,13 @@ class QuizHookTests(unittest.TestCase):
         self.assertNotIn("caught them doing?", markup)
 
     def test_decoding_posts_get_the_reading_them_card(self):
-        for slug in build_blog.DECODING_HOOK_SLUGS:
+        slugs = [offer["article_slug"] for offer in self.catalog.values() if build_blog.is_decoding_post(offer["article_slug"])]
+        self.assertIn("what-does-a-lingering-kiss-mean", slugs)
+        self.assertIn("searing-kiss-meaning", slugs)
+        self.assertTrue(build_blog.is_decoding_post("what-does-a-kiss-on-the-wrist-mean"))
+        for touch in build_blog.TOUCH_MEANING_SLUGS:
+            self.assertNotIn(touch, slugs)
+        for slug in slugs:
             markup = build_blog.render_article_quiz_hook(self.offer(slug))
             self.assertIn("reading them", markup, slug)
             self.assertIn("&amp;q=q1&amp;a=a", markup, slug)
@@ -99,6 +105,8 @@ class QuizHookTests(unittest.TestCase):
         for offer in self.catalog.values():
             self.assertIn(offer["offer_key"], build_blog.QUIZ_HOOKS)
             expected = {**build_blog.QUIZ_HOOKS[offer["offer_key"]], **build_blog.QUIZ_HOOK_OVERRIDES.get(offer["article_slug"], {})}
+            if build_blog.is_decoding_post(offer["article_slug"]):
+                expected = build_blog.QUIZ_HOOKS["chemistry"]
             self.assertEqual(offer["quiz"], expected, offer["article_slug"])
         self.assertEqual(self.offer("how-to-kiss-your-boyfriend")["quiz"]["pronoun"], "him")
 

@@ -102,28 +102,26 @@ QUIZ_DATA_PATTERN = re.compile(r"/\* QUIZ_DATA_START \*/(.*?)/\* QUIZ_DATA_END \
 # Posts pinned to the buy rail by slug, e.g. to guard a ranking; a post.json conversion_offer.surface
 # does the same for posts with a source. Empty since the crossed-test pins ended on 2026-09-29.
 BUY_SURFACE_OVERRIDES: set[str] = set()
-# Posts whose in-article hook sits after the first section instead of near the quarter mark,
-# because readers rarely scroll that far: on the neck post, 45 of 202 sessions (22%) reached
-# the quarter card from 09-29 to 10-06, against about 45% on other posts. The placement keeps
-# its quiz-article-quarter name so GA4 reads stay continuous. Moving it doubled the neck post's
-# reach (to 49%) and tripled its card starts per session (to 4.4%, 10-07 to 10-20), so on
-# 2026-10-21 it went to the five posts with 40+ sessions and card reach of 18 to 39% (14 days).
-# Those five went from 2.0% to 5.65% starts per session (10-21 to 11-03, control 3.59%), so on
-# 2026-11-04 it went to the six posts with 40+ sessions, card reach under 40% in that window and
-# the card still at the quarter mark.
-EARLY_HOOK_SLUGS: set[str] = {
-    "how-to-kiss-someones-neck",
-    "how-to-give-a-hickey",
-    "how-to-make-someone-want-to-kiss-you",
-    "how-to-tell-someone-theyre-a-bad-kisser",
-    "why-do-we-tilt-our-heads-when-we-kiss",
-    "why-kissing-feels-awkward",
-    "how-to-kiss-slowly",
-    "average-age-of-first-kiss",
-    "too-much-saliva-when-kissing",
-    "what-does-it-mean-when-someone-holds-your-face",
-    "how-to-breathe-while-kissing",
-    "what-does-a-lingering-kiss-mean",
+# The in-article hook sits after the first section, not near the quarter mark, because readers
+# rarely scroll that far: the quarter card reached about 22 to 45% of sessions. Three batches of
+# moved posts went from 2.44% to 5.06% starts per session (29 on 1,190 to 70 on 1,384) while the
+# other posts held near 3.5% (read 2026-11-18), so early became the default on 2026-12-03. The
+# placement keeps its quiz-article-quarter name so GA4 reads stay continuous.
+# These twelve stay at the quarter mark as the feb8151 read-next test's posts until its quiz-start
+# guard reads on 2026-12-16; they are also the control for the default.
+QUARTER_HOOK_SLUGS: set[str] = {
+    "what-does-a-neck-kiss-mean",
+    "how-to-kiss-with-a-height-difference",
+    "where-to-put-your-tongue-when-kissing",
+    "how-to-practice-kissing",
+    "how-to-kiss-your-boyfriend",
+    "where-to-kiss-someone",
+    "what-does-a-kiss-on-the-ear-mean",
+    "why-some-kisses-feel-electric",
+    "how-long-should-a-kiss-last",
+    "kissing-positions",
+    "signs-youre-a-bad-kisser",
+    "how-to-french-kiss",
 }
 
 QUIZ_FINAL_EYEBROW = "Before you go"
@@ -506,30 +504,24 @@ QUIZ_HOOK_OVERRIDES: dict[str, dict[str, str]] = {
     },
 }
 
-# Readers on these posts are decoding one kiss someone gave them, often with no partner, so "You
-# already have the person" and its "caught them doing" question miss: the relationship card started
-# 4.3% of views against 6.6 to 9.4% for the other clusters (10-09 to 11-05). The chemistry card's
-# "You're reading them" says what they're doing. The lingering and holds-your-face posts stay out
-# until the 880f824 early-card read closes on 2026-11-18.
+# Readers on a meaning post are decoding one kiss someone gave them, often with no partner, so "You
+# already have the person" and its "caught them doing" question miss. The chemistry card's "You're
+# reading them" says what they're doing: on 18 posts it took starts per card view from 43% of the
+# other posts' rate to 70% (read 2026-11-22). So it is the rule for every "what does ... mean" post,
+# the blog bot's included, plus the posts named here. The neck and ear posts keep the touch card.
 DECODING_HOOK_SLUGS = (
     "searing-kiss-meaning",
     "signs-the-kiss-meant-something-to-him",
-    "what-does-a-collarbone-kiss-mean",
-    "what-does-a-forehead-kiss-mean",
-    "what-does-a-hand-kiss-mean",
-    "what-does-a-kiss-on-the-back-mean",
-    "what-does-a-kiss-on-the-cheek-mean",
-    "what-does-a-kiss-on-the-head-mean",
-    "what-does-a-kiss-on-the-lips-mean",
-    "what-does-a-kiss-on-the-nose-mean",
-    "what-does-a-kiss-on-the-palm-mean",
-    "what-does-a-kiss-on-the-shoulder-mean",
-    "what-does-a-peck-on-the-lips-mean",
-    "what-does-it-mean-when-someone-bites-your-lip",
-    "what-does-it-mean-when-someone-gives-you-a-hickey",
     "youre-a-good-kisser-meaning",
 )
-QUIZ_HOOK_OVERRIDES.update({slug: QUIZ_HOOKS["chemistry"] for slug in DECODING_HOOK_SLUGS})
+TOUCH_MEANING_SLUGS = ("what-does-a-neck-kiss-mean", "what-does-a-kiss-on-the-ear-mean")
+
+
+def is_decoding_post(slug: str) -> bool:
+    if slug in TOUCH_MEANING_SLUGS:
+        return False
+    return slug in DECODING_HOOK_SLUGS or bool(re.fullmatch(r"what-does-.+-mean|what-does-it-mean-when-.+", slug))
+
 
 CLUSTER_KEYWORDS: dict[str, tuple[str, ...]] = {
     "boundaries": (
@@ -1044,6 +1036,8 @@ def buy_hook_for_post(slug: str, cluster: str) -> dict[str, str]:
 
 def quiz_hook_for_post(slug: str, cluster: str) -> dict[str, str]:
     """Merge the cluster Kiss Test copy with any per-slug override."""
+    if is_decoding_post(slug):
+        return dict(QUIZ_HOOKS["chemistry"])
     hook = dict(QUIZ_HOOKS[cluster])
     hook.update(QUIZ_HOOK_OVERRIDES.get(slug, {}))
     return hook
@@ -1389,7 +1383,8 @@ def insert_offer_after_complete_section(content_html: str, offer_html: str, earl
 
     target = len(content_html) * 0.25
     heading_positions = [match.start() for match in re.finditer(r"<h2\b", content_html)]
-    if early and len(heading_positions) > 1:
+    # A first section that runs past the quarter mark would push the card down, so it keeps the quarter spot.
+    if early and len(heading_positions) > 1 and heading_positions[1] <= len(content_html) * 0.30:
         boundary = heading_positions[1]
         return f"{content_html[:boundary].rstrip()}\n\n{offer_html}\n\n{content_html[boundary:].lstrip()}"
     section_boundaries = [
@@ -1457,7 +1452,7 @@ def apply_conversion_to_article_page(page_html: str, offer: dict[str, Any]) -> s
     content_end, _ = matching_div_close(page_html, content_open_start)
     content_html = strip_legacy_book_asides(page_html[content_start:content_end])
     content_html = insert_offer_after_complete_section(
-        content_html, quarter_html, early=str(offer["article_slug"]) in EARLY_HOOK_SLUGS
+        content_html, quarter_html, early=str(offer["article_slug"]) not in QUARTER_HOOK_SLUGS
     )
     page_html = f"{page_html[:content_start]}{content_html}{page_html[content_end:]}"
 
