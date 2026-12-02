@@ -17,7 +17,7 @@ How to Kiss Better is an educational resource dedicated to the art and science o
 ## Start Here
 
 - /blog/how-to-kiss/ — How to Kiss Better: The Complete Guide (pillar covering every fundamental)
-- /blog/ — Full article index (122 posts)
+- /blog/ — Full article index (123 posts)
 
 ## Techniques (21 articles)
 
@@ -154,10 +154,11 @@ The habits that quietly ruin kisses and how to fix them.
 - /blog/why-kissing-feels-awkward/ — Why Does Kissing Feel Weird? 7 Reasons and the Fixes
 - /blog/signs-youre-a-bad-kisser/ — Am I a Bad Kisser? 7 Signs and How to Fix Each One
 
-## Anatomy (7 articles)
+## Anatomy (8 articles)
 
 Lips, tongue, teeth, noses, and the sensory mechanics of kissing.
 
+- /blog/swollen-lips-after-kissing/ — Swollen Lips After Kissing: Why It Happens and What Helps
 - /blog/how-to-move-your-lips-when-kissing/ — How to Move Your Lips When Kissing (Catch, Hold, Release)
 - /blog/what-to-do-with-your-teeth-when-kissing/ — What to Do With Your Teeth When Kissing (Without the Clack)
 - /blog/what-to-do-with-your-nose-when-kissing/ — What to Do With Your Nose When Kissing (The Tilt Nobody Explains)
