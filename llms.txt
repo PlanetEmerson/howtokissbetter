@@ -17,7 +17,7 @@ How to Kiss Better is an educational resource dedicated to the art and science o
 ## Start Here
 
 - /blog/how-to-kiss/ — How to Kiss Better: The Complete Guide (pillar covering every fundamental)
-- /blog/ — Full article index (124 posts)
+- /blog/ — Full article index (125 posts)
 
 ## Techniques (22 articles)
 
@@ -68,10 +68,11 @@ Initiating, timing, nerves, reading signals, and first-kiss mechanics.
 - /blog/how-to-kiss-someone-for-the-first-time/ — How to Kiss Someone for the First Time: The Only Guide You'll Need
 - /blog/first-kiss-nerves-what-actually-matters/ — Why Do People Get Nervous When Kissing? How to Calm Down
 
-## Relationships (35 articles)
+## Relationships (36 articles)
 
 Kissing inside real relationships, kiss meanings, and keeping chemistry alive.
 
+- /blog/what-does-it-mean-when-you-dream-about-kissing-someone/ — Dream About Kissing Someone? What It Means, by Who It Was
 - /blog/french-kiss-meaning/ — French Kiss Meaning: What It Is and What It Signals
 - /blog/kiss-count-meaning/ — Kiss Count Meaning: What's Average (and Does It Matter?)
 - /blog/what-does-a-kiss-on-the-eyelids-mean/ — Eyelid Kiss Meaning: What a Kiss on the Eyes Says
