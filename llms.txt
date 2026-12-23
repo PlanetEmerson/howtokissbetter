@@ -17,12 +17,13 @@ How to Kiss Better is an educational resource dedicated to the art and science o
 ## Start Here
 
 - /blog/how-to-kiss/ — How to Kiss Better: The Complete Guide (pillar covering every fundamental)
-- /blog/ — Full article index (137 posts)
+- /blog/ — Full article index (138 posts)
 
-## Techniques (23 articles)
+## Techniques (24 articles)
 
 French kissing, making out, hands, rhythm, breathing, neck kisses, and the full skill stack.
 
+- /blog/languid-kiss-meaning/ — Languid Kiss Meaning: The Slow, Lazy Kiss, Decoded
 - /blog/lip-lock-vs-french-kiss/ — Lip Lock vs French Kiss vs Smooch: What's the Difference?
 - /blog/hungry-kiss-meaning/ — Hungry Kiss: What It Means and How to Give One Well
 - /blog/chaste-kiss-meaning/ — Chaste Kiss Meaning: What It Is and What It Really Says
